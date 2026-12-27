@@ -4,7 +4,9 @@ All notable changes are recorded here. Format: [Keep a Changelog](https://keepac
 
 ## [Unreleased]
 
-First public release, planned as v0.1.0, a beta tested on one reference phone and Mac.
+## [0.1.0] - 2026-11-18
+
+First public release, a beta tested on one reference phone and Mac.
 
 ### Added
 - Open-source release under Apache-2.0: README, SECURITY, CONTRIBUTING, code of conduct, issue and PR templates.

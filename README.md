@@ -2,7 +2,11 @@
 
 # SwiftGreen
 
-**Android-to-Mac continuity over your own local network: notifications, SMS, calls, clipboard and file transfer. Private, open source, no account.**
+**Android-to-Mac continuity over your own local network: notifications, SMS, calls, clipboard and file transfer. Local network only, open source, no account.**
+
+**Official website:** [https://swiftgreen.pages.dev/](https://swiftgreen.pages.dev/)
+
+[Features](https://swiftgreen.pages.dev/features/) · [Install steps](https://swiftgreen.pages.dev/install/) · [Guides](https://swiftgreen.pages.dev/guides/) · [Compatibility](https://swiftgreen.pages.dev/compatibility/) · [Privacy](https://swiftgreen.pages.dev/privacy/) · [Security](SECURITY.md) · [How it's built](https://swiftgreen.pages.dev/built/) · [Releases](https://github.com/navin-labs/SwiftGreen/releases) · [Support](https://swiftgreen.pages.dev/support/) · [Issues](https://github.com/navin-labs/SwiftGreen/issues)
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Android](https://github.com/navin-labs/SwiftGreen/actions/workflows/android.yml/badge.svg)](https://github.com/navin-labs/SwiftGreen/actions/workflows/android.yml)
@@ -11,7 +15,9 @@
 <!-- Demo: docs/media/demo.gif (pairing → notification → clipboard → file). Spec: docs/media/README.md -->
 <!-- Screenshots: docs/media/pairing.png, docs/media/notification-mirror.png, docs/media/clipboard.png, docs/media/file-transfer.png -->
 
-SwiftGreen is an open-source Mac companion for Android phones. It is two native apps, a SwiftUI app for macOS (with a menu-bar item) and a Jetpack Compose app for Android, paired once with a QR code and a PIN. After that they talk over an encrypted connection on your local network: mirror and reply to notifications, read and send SMS through your phone, answer and place calls, share the clipboard and move files both ways. There is no SwiftGreen server, no cloud service, no subscription and no ads.
+SwiftGreen is a free, open-source app that connects an Android phone to a Mac. It is two native apps, a SwiftUI app for macOS (with a menu-bar item) and a Jetpack Compose app for Android, paired once with a QR code and a PIN. After that they talk over an encrypted connection on your local network: mirror and reply to notifications, read and send SMS through your phone, answer and place calls, share the clipboard and move files both ways. There is no SwiftGreen server, no cloud service, no subscription and no ads.
+
+SwiftGreen is an independent Android-to-macOS continuity application created by [Navin Rana](https://swiftgreen.pages.dev/about-navin-rana/). It is not made by Apple, and the name does not refer to the Swift programming language, although the Mac app is written in it.
 
 ## Features
 
@@ -51,7 +57,7 @@ SwiftGreen is an open-source Mac companion for Android phones. It is two native 
 | **Mac** | [SwiftGreen-macOS.dmg](https://github.com/navin-labs/SwiftGreen/releases/latest/download/SwiftGreen-macOS.dmg) | macOS 15 or later, Apple Silicon or Intel |
 | **Android** | [SwiftGreen-Android.apk](https://github.com/navin-labs/SwiftGreen/releases/latest/download/SwiftGreen-Android.apk) | Android 8.0 or later |
 
-Checksums: [SHA256SUMS.txt](https://github.com/navin-labs/SwiftGreen/releases/latest/download/SHA256SUMS.txt) (`shasum -a 256 -c SHA256SUMS.txt`). Every version and its notes: [Releases](https://github.com/navin-labs/SwiftGreen/releases).
+Checksums: [SHA256SUMS.txt](https://github.com/navin-labs/SwiftGreen/releases/latest/download/SHA256SUMS.txt) (`shasum -a 256 -c SHA256SUMS.txt --ignore-missing`). Every version and its notes: [Releases](https://github.com/navin-labs/SwiftGreen/releases).
 
 1. **Mac:** open the DMG and drag SwiftGreen to Applications. It is ad-hoc signed and not notarized (the project has no Apple Developer ID), so macOS blocks the first launch: open it once, choose **Done**, then System Settings → Privacy & Security → **Open Anyway**. At the Keychain prompt, choose **Always Allow**.
 2. **Android:** install the APK (let your browser or Files app install apps). SMS, Notification access and Display over other apps start blocked for a downloaded app; see [Known limitations](#known-limitations) for the one-time unlock.
@@ -191,6 +197,10 @@ Full threat model, what is *not* protected, and how to report a vulnerability: [
 - **Protocol:** one TLS connection, newline-delimited JSON. Pairing uses X25519 + HKDF-SHA256 with a PIN proof; every reconnect is a mutual HMAC challenge, bound to the TLS session on Android 12+ and backed by certificate pinning on every version.
 - **Tests:** 57 Android JVM tests and 29 macOS XCTests, including shared crypto test vectors asserted by both apps and regression tests for the security fixes. CI runs both suites, Android lint, and debug and release builds of both apps on every push to `main` and every pull request, plus a repository hygiene check for key material, personal paths and logging that could leak message content.
 - **Scope:** local network only, one phone per Mac, no server. Features that would need a cloud service are out of scope.
+
+## Project history
+
+This repository starts with the open-source release, published as version 0.1.0 on 18 November 2026. The design decisions behind it are dated in [docs/adr](docs/adr). [Dated milestones](https://swiftgreen.pages.dev/about-navin-rana/#timeline).
 
 ## Getting help and contributing
 
