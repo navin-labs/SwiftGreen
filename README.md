@@ -166,6 +166,7 @@ Full threat model, what is *not* protected, and how to report a vulnerability: [
 - **Upgrading from a build before certificate pinning:** a phone paired earlier pins the Mac's certificate on its first reconnect. On Android 8–11 that one connection isn't protected against a relay; re-pair to remove the gap ([SECURITY.md](SECURITY.md#what-is-and-isnt-protected)).
 - **If the phone's pairing key can't be read** (for example after restoring a backup onto a new phone), the phone says so and asks you to pair again.
 - Phones from vendors with aggressive battery management (Xiaomi, Oppo, Vivo, some Samsung) may stop the background service. The app walks you through the battery settings, but results vary by vendor.
+- **SMS only.** RCS chats in Google Messages may not appear on the Mac.
 - Same local network only. No relay, no internet mode.
 
 ## Troubleshooting and FAQ
